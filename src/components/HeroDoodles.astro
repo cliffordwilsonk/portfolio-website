@@ -1,0 +1,60 @@
+---
+// Ballpoint-pen doodles for the hero. Every path is drawn in by GSAP DrawSVG on load.
+// Original artwork for this site: an atom (Fomla), π, a lightbulb, a code bracket, stars and a paper plane.
+---
+
+<svg
+  class="hero-doodles mx-auto block h-auto w-full max-w-[34rem] text-ink"
+  viewBox="0 0 520 520"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <!-- Atom -->
+  <g class="doodle doodle-atom" data-float="12">
+    <ellipse class="draw" cx="250" cy="230" rx="120" ry="44" transform="rotate(-28 250 230)"></ellipse>
+    <ellipse class="draw" cx="250" cy="230" rx="120" ry="44" transform="rotate(32 250 230)"></ellipse>
+    <ellipse class="draw" cx="250" cy="230" rx="120" ry="44" transform="rotate(90 250 230)"></ellipse>
+    <circle class="draw" cx="250" cy="230" r="15" fill="currentColor"></circle>
+  </g>
+
+  <!-- π -->
+  <g class="doodle" data-float="-18" stroke="var(--margin)">
+    <path class="draw" d="M58 92c18-8 50-10 82-8"></path>
+    <path class="draw" d="M80 90c-2 22-6 44-16 62"></path>
+    <path class="draw" d="M118 88c-1 20 0 44 8 58 4 6 10 6 14 0"></path>
+  </g>
+
+  <!-- Lightbulb -->
+  <g class="doodle" data-float="16">
+    <path class="draw" d="M420 70c-26 0-44 20-42 44 1 16 10 24 18 34 5 6 6 12 6 18h36c0-6 1-12 6-18 8-10 17-18 18-34 2-24-16-44-42-44z"></path>
+    <path class="draw" d="M404 180h32M408 192h24"></path>
+    <path class="draw" d="M420 40v-14M466 58l10-10M374 58l-10-10" stroke="var(--margin)"></path>
+  </g>
+
+  <!-- Code bracket -->
+  <g class="doodle" data-float="-10">
+    <path class="draw" d="M88 380l-34 30 34 30"></path>
+    <path class="draw" d="M150 380l34 30-34 30"></path>
+    <path class="draw" d="M130 370l-22 82"></path>
+  </g>
+
+  <!-- Stars -->
+  <g class="doodle" data-float="18" stroke="var(--margin)">
+    <path class="draw" d="M300 34l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"></path>
+  </g>
+  <g class="doodle" data-float="-12" stroke="var(--margin)">
+    <path class="draw" d="M40 260l4 9 10 1-7 6 2 10-9-5-9 5 2-10-7-6 10-1z"></path>
+  </g>
+
+  <!-- Paper plane + its dashed trail -->
+  <path class="plane-trail" d="M230 470c60-10 110-30 150-70 20-20 40-30 70-36" stroke-dasharray="2 12" stroke-width="3"></path>
+  <g class="doodle hero-plane" data-float="-14">
+    <path class="draw" d="M450 330l58 -36-22 64-14-20z"></path>
+    <path class="draw" d="M472 338l36-44"></path>
+    <path class="draw" d="M472 338l-6 26 20-6"></path>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Doodle from '../components/Doodle.astro';
+---
+
+<BaseLayout title="Page not found | Clifford Kwame Wilson" description="This page isn't in my exercise book." noindex>
+  <section class="wrap relative pt-10 pb-10 lg:pt-20">
+    <Doodle shape="magnifier" size={120} rotate={-10} class="absolute top-16 right-[10%]" drift={40} />
+    <Doodle shape="burst" size={50} tone="margin" class="absolute top-64 right-[26%]" drift={25} />
+    <p class="hand -rotate-2 text-3xl text-margin">Oops, page torn out</p>
+    <h1 data-reveal class="mt-2 font-display text-[clamp(5rem,18vw,12rem)] font-bold leading-none">404</h1>
+    <p class="mt-6 max-w-xl text-lg text-muted">
+      This page isn't in my exercise book. It may have moved, or the link has a typo. Try one of these instead.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="/">Back to the home page</a>
+      <a class="btn btn-ghost" href="/projects/">See my projects</a>
+      <a class="btn btn-ghost" href="/notes/">Read my notes</a>
+    </div>
+  </section>
+</BaseLayout>

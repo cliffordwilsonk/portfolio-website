@@ -1,0 +1,216 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroDoodles from '../components/HeroDoodles.astro';
+import Doodle from '../components/Doodle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import NoteList from '../components/NoteList.astro';
+import { site, fomlaInstalls, fomlaPlayUrl } from '../data/site';
+
+import fomla1 from '../assets/projects/fomla-screen-1.jpg';
+import fomla2 from '../assets/projects/fomla-screen-2.jpg';
+import fomla3 from '../assets/projects/fomla-screen-3.jpg';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const mainProjects = projects.filter((p) => p.data.kind === 'main');
+const funProjects = projects.filter((p) => p.data.kind === 'fun');
+const notes = (await getCollection('notes')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+
+const installsNumber = Number(fomlaInstalls.replace(/\D/g, ''));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: site.jobTitle,
+    url: Astro.site?.href,
+    address: { '@type': 'PostalAddress', addressCountry: 'GH' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: site.school },
+    worksFor: { '@type': 'Organization', name: site.studio.name },
+    knowsAbout: ['Web development', 'Mobile app development', 'React', 'React Native', 'TypeScript', 'Django', 'Next.js', 'Astro'],
+    sameAs: [site.socials.github, site.socials.linkedin],
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site?.href },
+];
+
+const services = [
+  { title: 'Web apps', body: 'Dashboards, portals and SaaS products, built to be fast on slow connections.', icon: 'M4 5h16v11H4zM8 20h8M12 16v4' },
+  { title: 'Mobile apps', body: 'Android apps with React Native and Expo, shipped to Google Play and used every day.', icon: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2' },
+  { title: 'School & education systems', body: 'Admissions, lesson planning and study tools for Ghanaian schools, teachers and students.', icon: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5' },
+  { title: 'Business websites', body: 'Websites that load fast, rank on Google and turn visitors into enquiries.', icon: 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z' },
+];
+---
+
+<BaseLayout
+  title="Clifford Kwame Wilson | Web & Mobile Developer in Ghana"
+  description={`I'm Clifford, a web and mobile developer in Ghana and founder of Goshen Labs. I built Fomla, an NSMQ study app with ${fomlaInstalls} installs.`}
+  type="profile"
+  jsonLd={jsonLd}
+>
+  <!-- ================= Hero ================= -->
+  <section data-hero class="wrap grid items-center gap-10 pt-8 pb-20 lg:grid-cols-[1.15fr_1fr] lg:pt-16">
+    <div>
+      <p data-hero-fade class="hand -rotate-2 text-3xl text-ink">Hey, I'm</p>
+      <h1 class="mt-2 font-display text-[clamp(3.2rem,9vw,7.25rem)] font-bold">
+        Clifford Kwame Wilson
+      </h1>
+      <p data-hero-fade class="mt-6 max-w-[34rem] text-lg text-muted">
+        A web and mobile developer in Ghana. I study {site.course} at UMaT and run{' '}
+        <strong class="text-text">{site.studio.name}</strong>, where I build apps that students, teachers and schools
+        actually use.
+      </p>
+      <div data-hero-fade class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="/contact/">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[34rem] lg:mx-0 lg:max-w-none">
+      <HeroDoodles />
+      <a
+        data-margin-note
+        href="#fomla"
+        class="hand mx-auto mt-2 flex w-fit max-w-[19rem] -rotate-2 items-end gap-2 text-[1.75rem] leading-tight text-margin no-underline lg:mx-0 lg:ml-10"
+      >
+        <span>my NSMQ app has {fomlaInstalls} installs on Google Play</span>
+        <svg class="h-14 w-10 shrink-0" viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="draw" d="M8 4c20 6 26 24 18 46"></path><path class="draw" d="M16 42l10 10 8-12"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= Fomla (flagship) ================= -->
+  <section id="fomla" data-fomla class="relative overflow-hidden bg-[#3b14b8] py-20 text-white">
+    <div class="wrap grid items-center gap-14 lg:grid-cols-2">
+      <div class="relative z-10">
+        <p class="hand text-3xl text-[#ffe55c]">The one I'm proudest of</p>
+        <h2 data-reveal class="mt-2 font-display text-[clamp(2.6rem,6vw,4.5rem)] font-bold">Fomla: NSMQ Pocket Tutor</h2>
+        <p class="mt-5 max-w-[34rem] text-lg leading-normal text-white/85">
+          Every science student in Ghana dreams of the NSMQ stage, but the schools that win know the tricks. Fomla puts
+          that coaching on any Android phone, with lessons, real quiz formats and riddle battles.
+        </p>
+        <dl class="mt-8 grid max-w-md grid-cols-2 gap-6">
+          <div>
+            <dt class="text-sm text-white/70">Installs on Google Play</dt>
+            <dd class="text-[clamp(2.25rem,10vw,3rem)] font-bold" data-count={installsNumber} data-suffix="+">{fomlaInstalls}</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-white/70">Practice questions</dt>
+            <dd class="text-[clamp(2.25rem,10vw,3rem)] font-bold" data-count="10000" data-suffix="+">10,000+</dd>
+          </div>
+        </dl>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn border-white bg-white text-[#2a0e86] shadow-[4px_4px_0_#ffe55c] hover:-translate-x-0.5 hover:-translate-y-0.5" href="/projects/fomla/">Read the case study</a>
+          <a class="btn border-white text-white hover:bg-white/10" href={fomlaPlayUrl} rel="noopener">Get it on Google Play</a>
+        </div>
+      </div>
+
+      <div class="relative flex h-[30rem] items-center justify-center sm:h-[34rem]" aria-label="Screens from the Fomla app" role="group">
+        {[fomla1, fomla2, fomla3].map((src, i) => (
+          <div
+            data-phone
+            class="absolute w-[11rem] overflow-hidden rounded-[1.6rem] border-4 border-[#1a1d26] shadow-[8px_8px_0_rgba(0,0,0,.35)] sm:w-[13.5rem]"
+            style={`transform: translateX(${(i - 1) * 62}%) rotate(${(i - 1) * 8}deg) translateY(${i === 1 ? -14 : 12}px); z-index:${i === 1 ? 3 : 1}`}
+          >
+            <Image src={src} alt={['Study Hub with chemistry lessons', 'A riddle round with clues', 'Problem of the Day with a worked solution'][i]} widths={[240, 480]} sizes="(min-width: 640px) 216px, 176px" class="block h-auto w-full" />
+          </div>
+        ))}
+      </div>
+    </div>
+    <svg class="pointer-events-none absolute -right-10 -bottom-16 h-72 w-72 text-white/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <ellipse cx="50" cy="50" rx="45" ry="16" transform="rotate(-30 50 50)"></ellipse><ellipse cx="50" cy="50" rx="45" ry="16" transform="rotate(30 50 50)"></ellipse><ellipse cx="50" cy="50" rx="45" ry="16" transform="rotate(90 50 50)"></ellipse>
+    </svg>
+  </section>
+
+  <!-- ================= Other work ================= -->
+  <section id="work" class="wrap relative pt-24" data-flight>
+    <Doodle shape="rocket" size={96} rotate={18} class="absolute top-20 right-[18%]" drift={70} />
+    <Doodle shape="burst" size={44} tone="margin" class="absolute top-16 right-[8%]" drift={30} />
+    <div class="max-w-2xl">
+      <h2 data-reveal class="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-bold">More things I've built</h2>
+      <p class="mt-4 text-lg text-muted">Live products for teachers, schools and learners, plus a few experiments along the way.</p>
+    </div>
+
+
+    <svg class="flight-plane pointer-events-none absolute top-0 left-0 z-20 hidden size-12 text-ink md:block" style="visibility:hidden" viewBox="-24 -14 48 28" aria-hidden="true">
+      <path d="M-18 -10L22 0L-18 10L-10 0Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+      <path d="M-10 0L22 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+
+    <div class="relative mt-14">
+      <svg class="pointer-events-none absolute inset-0 hidden h-full w-full text-ink md:block" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs><mask id="flight-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><path class="flight-mask" d="M980 0C800 30 560 20 500 90S508 250 500 330 492 520 500 600 508 800 500 880 480 980 500 1000" stroke="white" stroke-width="16" fill="none"></path></mask></defs>
+        <path class="flight-path" mask="url(#flight-mask)" d="M980 0C800 30 560 20 500 90S508 250 500 330 492 520 500 600 508 800 500 880 480 980 500 1000" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 14" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+      </svg>
+    <ul class="relative z-10 grid gap-x-12 gap-y-16 md:grid-cols-2">
+      {mainProjects.map((p, i) => (
+        <li class:list={[i % 2 === 1 && 'md:translate-y-24']}>
+          <ProjectCard project={p} />
+        </li>
+      ))}
+    </ul>
+    </div>
+
+    {funProjects.length > 0 && (
+      <div class="relative z-10 mt-24 grid items-center gap-8 rounded-3xl border-2 border-text bg-card p-6 sm:p-10 md:grid-cols-[1fr_1.2fr]">
+        <div>
+          <p class="hand -rotate-2 text-3xl text-margin">Just for fun</p>
+          <h3 class="mt-1 text-[1.75rem] font-bold">{funProjects[0]!.data.title}</h3>
+          <p class="mt-3 text-muted">{funProjects[0]!.data.summary}</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            {funProjects[0]!.data.live && <a class="btn btn-ghost" href={funProjects[0]!.data.live} rel="noopener">Try it</a>}
+            {funProjects[0]!.data.repo && <a class="btn btn-ghost" href={funProjects[0]!.data.repo} rel="noopener">View code</a>}
+          </div>
+        </div>
+        <Image src={funProjects[0]!.data.cover} alt={funProjects[0]!.data.coverAlt} widths={[480, 900]} sizes="(min-width: 768px) 36rem, 100vw" class="rotate-1 rounded-xl border-2 border-text" />
+      </div>
+    )}
+  </section>
+
+  <!-- ================= Services ================= -->
+  <section class="wrap relative pt-28">
+    <Doodle shape="beaker" size={88} rotate={-12} class="absolute top-24 right-[12%]" />
+    <Doodle shape="bolt" size={52} tone="margin" rotate={10} class="absolute top-44 right-[28%]" drift={35} />
+    <h2 data-reveal class="max-w-2xl font-display text-[clamp(2.4rem,5vw,3.75rem)] font-bold">What I can build for you</h2>
+    <ul class="mt-12 grid gap-8 sm:grid-cols-2">
+      {services.map((s) => (
+        <li class="flex gap-5">
+          <svg class="mt-0.5 size-6 shrink-0 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={s.icon}></path></svg>
+          <div>
+            <h3 class="text-xl font-bold">{s.title}</h3>
+            <p class="mt-2 text-muted">{s.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ================= Notes ================= -->
+  <section class="wrap relative pt-28">
+    <Doodle shape="pencil" size={80} rotate={-20} tone="margin" class="absolute top-20 right-[34%]" />
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 data-reveal class="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-bold">From my notes</h2>
+      <a href="/notes/" class="font-semibold text-ink underline underline-offset-4">All notes</a>
+    </div>
+    <div class="mt-8"><NoteList notes={notes} /></div>
+  </section>
+
+  <!-- ================= Contact CTA ================= -->
+  <section class="wrap relative pt-28">
+    <Doodle shape="bubble" size={84} rotate={8} class="absolute top-36 right-[10%] z-10" drift={40} />
+    <div class="relative rounded-3xl border-2 border-text bg-card p-8 shadow-[8px_8px_0_var(--margin)] sm:p-14">
+      <h2 data-reveal class="max-w-3xl font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold">Have a project in mind? Let's build it.</h2>
+      <p class="mt-4 max-w-xl text-lg text-muted">I'm open to freelance work, internships and collaborations. I usually reply within a day.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn-ghost" href={site.whatsapp} rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <svg data-scribble class="absolute -top-8 right-8 hidden h-20 w-28 text-margin sm:block" viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <path d="M55 10l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z"></path>
+      </svg>
+    </div>
+  </section>
+</BaseLayout>

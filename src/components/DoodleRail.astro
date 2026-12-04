@@ -1,0 +1,13 @@
+---
+// A column of scroll doodles running down the empty space beside long-form text (desktop only).
+import Doodle from './Doodle.astro';
+type Shape = import('astro/types').ComponentProps<typeof Doodle>['shape'];
+interface Props { shapes: Shape[] }
+const { shapes } = Astro.props;
+---
+
+<div class="pointer-events-none absolute inset-y-0 right-0 hidden w-40 flex-col items-center justify-around py-24 lg:flex xl:w-48" aria-hidden="true">
+  {shapes.map((s, i) => (
+    <Doodle shape={s} size={i % 2 ? 64 : 84} rotate={i % 2 ? 12 : -10} tone={i % 3 === 1 ? 'margin' : 'ink'} drift={40 + (i % 3) * 25} class={i % 2 ? 'mr-10' : 'ml-10'} />
+  ))}
+</div>

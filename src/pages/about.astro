@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Doodle from '../components/Doodle.astro';
+import { Image } from 'astro:assets';
+import { site, fomlaInstalls } from '../data/site';
+import avatar from '../assets/about/avatar.png';
+
+// Only facts from PROFILE_AND_PROJECTS.md, the resume (public/clifford-wilson-resume.pdf) and my first note.
+const timeline = [
+  { when: 'Age 12', title: 'Where it started', where: "My mum's phone, at 240p", body: 'I wanted to know how games were made, so I binge-watched Unity tutorials. Then I found HTML and CSS, and the moment something I typed showed up on screen, I was hooked.' },
+  { when: '2023 – 2024', title: 'Programming Team Lead', where: 'Accra Academy', body: 'Ran weekly coding sessions and mentored other students in Python, JavaScript and React.' },
+  { when: 'Nov 2024 – Jan 2025', title: 'IT Assistant', where: 'Bendomage IT Solutions, Tarkwa', body: 'Helped run day-to-day operations for clients, from document preparation to graphic design in Photoshop.' },
+  { when: 'Apr – May 2025', title: 'Python Development Intern', where: 'Cognifyz Technologies, remote', body: 'Worked in Python with BeautifulSoup, Selenium and Flask.' },
+  { when: '2025 – 2028', title: 'BSc Computer Science & Engineering', where: site.school, body: 'Studying the theory properly, and building on the side.' },
+  { when: 'Now', title: `Founder, ${site.studio.name}`, where: 'My own studio', body: `Publisher of Fomla, my NSMQ study app, which now has ${fomlaInstalls} installs on Google Play.` },
+  { when: 'Jan 2026 – now', title: 'Freelance developer', where: 'Self-employed, remote', body: 'Building for clients with React, Python, Django and Docker, deployed on DigitalOcean.' },
+];
+
+const toolbox = [
+  { group: 'Frontend', tools: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Astro', 'Redux', 'Zustand', 'Tailwind CSS', 'HTML & CSS'] },
+  { group: 'Mobile', tools: ['React Native', 'Expo', 'Expo SQLite', 'Firebase', 'AdMob'] },
+  { group: 'Backend & data', tools: ['Python', 'Django', 'FastAPI', 'REST APIs', 'PHP', 'PostgreSQL', 'Prisma', 'MySQL', 'MongoDB', 'Better Auth'] },
+  { group: 'Shipping', tools: ['Git & GitHub', 'Docker', 'Vercel', 'DigitalOcean', 'Heroku', 'Google Play Console'] },
+  { group: 'Tried for fun', tools: ['Java', 'Spring', 'Kotlin', 'Flask', 'Solidity', 'Ethers.js', 'Hardhat', 'Pygame', 'Figma'] },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: site.jobTitle,
+    url: Astro.site?.href,
+    image: new URL(avatar.src, Astro.site).href,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: site.school },
+    worksFor: { '@type': 'Organization', name: site.studio.name },
+    sameAs: [site.socials.github, site.socials.linkedin],
+  },
+};
+---
+
+<BaseLayout
+  title={`About | ${site.name}`}
+  description={`I'm Clifford Kwame Wilson, a web and mobile developer in Ghana, a Computer Science & Engineering student at UMaT, and founder of ${site.studio.name}.`}
+  type="profile"
+  jsonLd={jsonLd}
+>
+  <section class="wrap relative pt-8">
+    <div class="grid items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
+    <div>
+    <p class="hand -rotate-2 text-3xl text-margin">A bit about me</p>
+    <h1 data-reveal class="mt-2 max-w-4xl font-display text-[clamp(3rem,8vw,6rem)] font-bold">I'm Clifford.</h1>
+    <div class="mt-6 max-w-2xl space-y-4 text-lg text-muted">
+      <p>
+        I'm a web and mobile developer in {site.location}. I study {site.course} at UMaT and run{' '}
+        <strong class="text-text">{site.studio.name}</strong>, my small studio, where I build apps for students,
+        teachers and schools.
+      </p>
+      <p>
+        My best-known app is <a class="font-bold text-ink underline underline-offset-4" href="/projects/fomla/">Fomla</a>,
+        which helps senior high students prepare for the National Science & Maths Quiz. It has {fomlaInstalls}{' '}
+        installs and counting.
+      </p>
+      <p>
+        I like the backend as much as the pixels: API design, databases and making things fast on slow connections.
+        I believe your location doesn't set your ceiling, your consistency does.
+      </p>
+    </div>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="/contact/">Work with me</a>
+      <a class="btn btn-ghost" href="/clifford-wilson-resume.pdf" download>Download my resume (PDF)</a>
+    </div>
+    <p class="mt-4 text-muted">
+      Or read <a class="text-ink underline underline-offset-4" href="/notes/my-tech-journey-so-far/">the full story of how I got into tech</a>.
+    </p>
+    </div>
+
+    <figure data-photo class="relative mx-auto w-full max-w-[20rem] lg:mt-10">
+      <div class="rotate-3 rounded-sm border-2 border-text bg-card p-3 pb-14 shadow-[8px_8px_0_var(--ink)]">
+        <Image src={avatar} alt="Illustrated portrait of Clifford in a yellow T-shirt" widths={[320, 640]} sizes="20rem" loading="eager" class="block aspect-square h-auto w-full rounded-sm object-cover" />
+      </div>
+      <span class="absolute -top-3 left-1/2 h-8 w-28 -translate-x-1/2 -rotate-6 bg-highlight/70 shadow-sm" aria-hidden="true"></span>
+      <figcaption class="hand absolute bottom-3 left-0 w-full rotate-3 text-center text-2xl text-text">me, probably debugging</figcaption>
+      <Doodle shape="burst" size={52} tone="margin" class="absolute -top-8 -right-10" drift={25} />
+      <Doodle shape="spiral" size={70} class="absolute -bottom-10 -left-16" drift={35} />
+    </figure>
+    </div>
+  </section>
+
+  <!-- ================= Timeline ================= -->
+  <section class="wrap relative pt-28" aria-labelledby="journey-title">
+    <Doodle shape="rocket" size={96} rotate={20} class="absolute top-24 right-[10%]" drift={70} />
+    <h2 id="journey-title" data-reveal class="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-bold">The journey so far</h2>
+    <div data-timeline data-no-snap class="relative mt-12 max-w-3xl pl-10 sm:pl-14">
+      <div class="absolute top-2 bottom-2 left-[11px] w-[3px] rounded-full bg-line sm:left-[19px]" aria-hidden="true"></div>
+      <div data-timeline-fill class="absolute top-2 bottom-2 left-[11px] w-[3px] origin-top rounded-full bg-margin sm:left-[19px]" aria-hidden="true"></div>
+      <ol class="space-y-12">
+        {timeline.map((t) => (
+          <li data-timeline-item class="relative">
+            <span class="absolute top-1.5 -left-10 grid size-[26px] place-items-center rounded-full border-[3px] border-text bg-paper sm:-left-14 sm:size-[42px]" aria-hidden="true">
+              <span class="size-2 rounded-full bg-margin sm:size-3"></span>
+            </span>
+            <p class="hand text-2xl text-margin">{t.when}</p>
+            <h3 class="text-2xl font-bold">{t.title}</h3>
+            <p class="mt-0.5 font-bold text-ink">{t.where}</p>
+            <p class="mt-2 text-muted">{t.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= Toolbox ================= -->
+  <section class="wrap relative pt-28" aria-labelledby="toolbox-title">
+    <Doodle shape="ruler" size={88} rotate={-10} tone="margin" class="absolute top-24 right-[12%]" />
+    <h2 id="toolbox-title" data-reveal class="font-display text-[clamp(2.4rem,5vw,3.75rem)] font-bold">My toolbox</h2>
+    <p class="mt-4 max-w-2xl text-lg text-muted">What I reach for, and a few things I've tried along the way.</p>
+    <div class="mt-10 grid max-w-5xl gap-10 sm:grid-cols-2">
+      {toolbox.map((g) => (
+        <div>
+          <h3 class="text-xl font-bold">{g.group}</h3>
+          <ul data-chips class="mt-3 flex flex-wrap gap-2">
+            {g.tools.map((t) => <li class="rounded-full border-2 border-text bg-card px-3 py-1 text-sm font-bold">{t}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap pt-28">
+    <div class="rounded-3xl border-2 border-text bg-card p-8 shadow-[8px_8px_0_var(--margin)] sm:p-14">
+      <h2 data-reveal class="max-w-3xl font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold">Want to see what I've built?</h2>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/projects/">See my projects</a>
+        <a class="btn btn-ghost" href="/contact/">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

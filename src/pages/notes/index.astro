@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Doodle from '../../components/Doodle.astro';
+import NoteList from '../../components/NoteList.astro';
+import { site } from '../../data/site';
+
+const notes = (await getCollection('notes')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `Notes by ${site.name}`,
+  url: new URL('/notes/', Astro.site).href,
+  author: { '@type': 'Person', name: site.name },
+  blogPost: notes.map((n) => ({ '@type': 'BlogPosting', headline: n.data.title, datePublished: n.data.pubDate.toISOString(), url: new URL(`/notes/${n.id}/`, Astro.site).href })),
+};
+---
+
+<BaseLayout
+  title={`Notes | ${site.name}`}
+  description="Notes on building web and mobile apps in Ghana: what I'm learning, what broke and how I fixed it."
+  jsonLd={jsonLd}
+>
+  <section class="wrap relative pt-8">
+    <Doodle shape="book" size={110} rotate={-8} class="absolute top-10 right-[8%]" drift={45} />
+    <Doodle shape="pencil" size={60} tone="margin" rotate={14} class="absolute top-52 right-[24%]" drift={25} />
+    <p class="hand -rotate-2 text-3xl text-margin">Scribbled between projects</p>
+    <h1 data-reveal class="mt-2 font-display text-[clamp(3rem,8vw,6rem)] font-bold">Notes</h1>
+    <p class="mt-5 max-w-2xl text-lg text-muted">
+      What I'm learning as I build: the wins, the bugs and the lessons in between.
+      Subscribe with <a class="text-ink underline underline-offset-4" href="/rss.xml">RSS</a> to get new ones.
+    </p>
+    <div class="mt-12 max-w-4xl"><NoteList notes={notes} headingLevel="h2" showTags /></div>
+  </section>
+</BaseLayout>

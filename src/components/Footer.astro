@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-10 mt-24">
+  <div class="wrap flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="hand text-3xl">Thanks for reading my exercise book.</p>
+      <p class="mt-1 text-muted">© {year} {site.name}. Built in Ghana with Astro and GSAP.</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-5 gap-y-2 font-medium">
+      <li><a class="underline-offset-4 hover:underline" href={site.socials.github} rel="me">GitHub</a></li>
+      <li><a class="underline-offset-4 hover:underline" href={site.socials.linkedin} rel="me">LinkedIn</a></li>
+      <li><a class="underline-offset-4 hover:underline" href={site.whatsapp}>WhatsApp</a></li>
+      <li><a class="underline-offset-4 hover:underline" href={`mailto:${site.email}`}>Email</a></li>
+      <li><a class="underline-offset-4 hover:underline" href="/rss.xml">RSS</a></li>
+    </ul>
+  </div>
+</footer>

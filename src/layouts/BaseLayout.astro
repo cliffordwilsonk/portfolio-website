@@ -1,0 +1,52 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof SEO>;
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1830" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Notes by Clifford Kwame Wilson" href="/rss.xml" />
+    <SEO {...props} />
+
+    <!-- Set the theme before first paint so there's no flash of the wrong theme -->
+    <script is:inline>
+      (() => {
+        const apply = (doc) => {
+          const saved = localStorage.getItem('theme');
+          const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          doc.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        };
+        apply(document);
+        document.addEventListener('astro:before-swap', (e) => apply(e.newDocument));
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body class="relative overflow-x-clip">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">Skip to content</a>
+    <div class="margin-line" aria-hidden="true"></div>
+    <Header />
+    <main id="main" class="relative z-10">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+      import '../scripts/rules';
+    </script>
+  </body>
+</html>

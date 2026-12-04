@@ -1,0 +1,60 @@
+---
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="relative z-20">
+  <div class="wrap flex items-center justify-between gap-4 py-5">
+    <a href="/" class="group flex items-center gap-2 no-underline" aria-label={`${site.name}, home`}>
+      <span
+        class="grid size-11 place-items-center rounded-full border-2 border-text font-display text-lg font-bold transition-transform group-hover:-rotate-12"
+        >{site.initials}</span
+      >
+      <span class="hand hidden text-2xl sm:inline">clifford.</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="hidden items-center gap-1 md:flex">
+        {
+          nav.slice(1).map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  'rounded-full px-4 py-2 font-medium no-underline transition-colors hover:bg-card',
+                  isActive(item.href) && 'bg-text text-paper hover:bg-text',
+                ]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        type="button"
+        class="grid size-11 place-items-center rounded-full border-2 border-text bg-paper transition-transform hover:rotate-12"
+        aria-label="Switch between light and dark theme"
+      >
+        <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <details class="relative md:hidden">
+        <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full border-2 border-text bg-paper" aria-label="Open menu">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h16"></path></svg>
+        </summary>
+        <ul class="absolute right-0 mt-2 w-48 rounded-2xl border-2 border-text bg-paper p-2 shadow-[4px_4px_0_var(--ink)]">
+          {nav.map((item) => (
+            <li><a href={item.href} class="block rounded-xl px-3 py-2 font-medium no-underline hover:bg-card" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </div>
+</header>

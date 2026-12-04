@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Doodle from '../../components/Doodle.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { site, fomlaInstalls, fomlaPlayUrl } from '../../data/site';
+import fomlaIcon from '../../assets/projects/fomla-icon.png';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const flagship = projects.find((p) => p.data.kind === 'flagship');
+const main = projects.filter((p) => p.data.kind === 'main');
+const fun = projects.filter((p) => p.data.kind === 'fun');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Projects by ${site.name}`,
+  url: new URL('/projects/', Astro.site).href,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/projects/${p.id}/`, Astro.site).href, name: p.data.title })),
+  },
+};
+---
+
+<BaseLayout
+  title={`Projects | ${site.name}`}
+  description={`Apps and websites I've built in Ghana: Fomla (${fomlaInstalls} installs on Google Play), school systems, lesson planning and study tools.`}
+  jsonLd={jsonLd}
+>
+  <header class="wrap relative pt-8 pb-14">
+    <Doodle shape="rocket" size={110} rotate={16} class="absolute top-10 right-[8%]" drift={50} />
+    <Doodle shape="burst" size={46} tone="margin" class="absolute top-48 right-[24%]" drift={25} />
+    <p class="hand -rotate-2 text-3xl text-margin">Everything I've shipped</p>
+    <h1 data-reveal class="mt-2 font-display text-[clamp(3rem,8vw,6rem)] font-bold">Projects</h1>
+    <p class="mt-5 max-w-2xl text-lg text-muted">
+      Real products used by students, teachers and schools, plus a few experiments. Each one has a short write-up of
+      what I built and what I learned.
+    </p>
+  </header>
+
+  {flagship && (
+    <section class="wrap" aria-labelledby="flagship-title">
+      <a href={`/projects/${flagship.id}/`} data-no-snap class="group grid items-center gap-8 overflow-hidden rounded-3xl border-2 border-text bg-[#3b14b8] p-6 text-white no-underline shadow-[8px_8px_0_var(--ink)] sm:p-10 md:grid-cols-[1.3fr_1fr]" data-tilt>
+        <div>
+          <div class="flex items-center gap-4">
+            <Image src={fomlaIcon} alt="" width={64} height={64} class="size-16 rounded-2xl border-2 border-white/80" />
+            <p class="hand text-3xl text-[#ffe55c]">The flagship</p>
+          </div>
+          <h2 id="flagship-title" class="mt-4 font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold group-hover:underline group-hover:decoration-[#ffe55c] group-hover:decoration-wavy group-hover:underline-offset-8">{flagship.data.title}</h2>
+          <p class="mt-4 max-w-[34rem] text-lg text-white/85">{flagship.data.summary}</p>
+          <p class="mt-6 flex flex-wrap items-baseline gap-x-3 font-bold"><span class="text-4xl">{fomlaInstalls}</span><span class="text-white/75">installs on Google Play</span></p>
+          <span class="btn mt-6 border-white bg-white text-[#2a0e86] shadow-[4px_4px_0_#ffe55c]">Read the case study</span>
+        </div>
+        <Image src={flagship.data.cover} alt={flagship.data.coverAlt} widths={[260, 520]} sizes="15rem" loading="eager" fetchpriority="high" class="mx-auto w-[15rem] rotate-3 rounded-[1.4rem] border-4 border-[#1a1d26] shadow-[8px_8px_0_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:rotate-0" />
+      </a>
+      <p class="mt-4 text-sm text-muted">Or <a class="underline underline-offset-4" href={fomlaPlayUrl} rel="noopener">get Fomla on Google Play</a>.</p>
+    </section>
+  )}
+
+  <section class="wrap relative pt-24" aria-labelledby="main-title">
+    <Doodle shape="pencil" size={84} rotate={-18} tone="margin" class="absolute top-20 right-[14%]" />
+    <h2 id="main-title" data-reveal class="font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold">For schools and learners</h2>
+    <ul class="mt-12 grid gap-x-12 gap-y-16 md:grid-cols-2 md:pb-12">
+      {main.map((p, i) => (
+        <li class:list={[i % 2 === 1 && 'md:translate-y-24']}><ProjectCard project={p} /></li>
+      ))}
+    </ul>
+  </section>
+
+  {fun.length > 0 && (
+    <section class="wrap relative pt-20" aria-labelledby="fun-title">
+      <Doodle shape="spiral" size={80} class="absolute top-16 right-[10%]" drift={35} />
+      <p class="hand -rotate-2 text-3xl text-margin">Just for fun</p>
+      <h2 id="fun-title" data-reveal class="mt-3 font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold">Side quests</h2>
+      <ul class="mt-12 grid gap-x-12 gap-y-16 md:grid-cols-2">
+        {fun.map((p) => <li><ProjectCard project={p} /></li>)}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

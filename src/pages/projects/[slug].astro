@@ -1,0 +1,112 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Doodle from '../../components/Doodle.astro';
+import DoodleRail from '../../components/DoodleRail.astro';
+import { site, fomlaInstalls } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length]! },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const note = d.relatedNote ? await getEntry('notes', d.relatedNote) : undefined;
+const isApp = d.platform === 'android';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': isApp ? 'MobileApplication' : 'CreativeWork',
+    name: d.title,
+    description: d.summary,
+    url: d.live,
+    author: { '@type': 'Person', name: site.name },
+    ...(isApp && { operatingSystem: 'Android', applicationCategory: 'EducationalApplication', publisher: { '@type': 'Organization', name: site.studio.name } }),
+    keywords: d.stack.join(', '),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: new URL('/projects/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: d.title, item: new URL(Astro.url.pathname, Astro.site).href },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${d.title} | Case study by ${site.name}`} description={d.summary} image={d.cover.src} jsonLd={jsonLd}>
+  <article data-article>
+    <header class="wrap relative pt-8 pb-12">
+      <Doodle shape={isApp ? 'sigma' : 'magnifier'} size={110} rotate={-8} class="absolute top-16 right-[6%]" drift={50} />
+      <Doodle shape="burst" size={46} tone="margin" class="absolute top-56 right-[20%]" drift={25} />
+      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+        <a href="/" class="hover:underline">Home</a> / <a href="/projects/" class="hover:underline">Projects</a>
+      </nav>
+      <h1 data-reveal class="mt-4 max-w-4xl font-display text-[clamp(2.8rem,7vw,5.5rem)] font-bold">{d.title}</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">{d.summary}</p>
+
+      <dl class="mt-10 grid max-w-4xl gap-6 sm:grid-cols-3">
+        <div><dt class="hand text-2xl text-margin">My role</dt><dd class="mt-1 font-medium">{d.role}</dd></div>
+        <div><dt class="hand text-2xl text-margin">Built with</dt><dd class="mt-1 font-medium">{d.stack.join(', ')}</dd></div>
+        {isApp
+          ? <div><dt class="hand text-2xl text-margin">Installs</dt><dd class="mt-1 text-3xl font-bold">{fomlaInstalls}</dd></div>
+          : <div><dt class="hand text-2xl text-margin">Platform</dt><dd class="mt-1 font-medium">Web app</dd></div>}
+      </dl>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        {d.live && <a class="btn btn-primary" href={d.live} rel="noopener">{isApp ? 'Get it on Google Play' : 'Visit the live site'}</a>}
+        {d.repo && <a class="btn btn-ghost" href={d.repo} rel="noopener">View the code</a>}
+      </div>
+    </header>
+
+    {isApp ? (
+      <div class="wrap pb-8">
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-4 lg:pb-16">
+          {[{ src: d.cover, alt: d.coverAlt, caption: d.coverCaption }, ...d.gallery].map((g, i) => (
+            <li class:list={[i % 2 === 1 && 'lg:translate-y-16']}>
+              <figure data-parallax={i % 2 ? 36 : 14} class="mx-auto max-w-[16rem]">
+                <Image src={g.src} alt={g.alt} widths={[280, 560]} sizes="(min-width: 1024px) 16rem, 45vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'}
+                  class="block h-auto w-full rounded-[1.4rem] border-4 border-text shadow-[6px_6px_0_var(--ink)]" />
+                {g.caption && <figcaption class="hand mt-4 text-center text-2xl leading-snug text-muted">{g.caption}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <div class="wrap pb-8">
+        <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(min-width: 1200px) 72rem, 100vw" loading="eager" fetchpriority="high"
+          class="block h-auto w-full rounded-2xl border-2 border-text shadow-[8px_8px_0_var(--ink)]" />
+      </div>
+    )}
+
+    <div class="wrap relative pt-12">
+      <DoodleRail shapes={isApp ? ['beaker', 'dna', 'ruler', 'rocket', 'spiral'] : ['pencil', 'bubble', 'spiral', 'bolt']} />
+      <div class="prose-book"><Content /></div>
+
+      {note && (
+        <aside class="mt-16 max-w-[68ch] rounded-2xl border-2 border-text bg-card p-6">
+          <p class="hand text-2xl text-margin">Read the story behind it</p>
+          <a href={`/notes/${note.id}/`} class="mt-1 block text-2xl font-bold text-ink underline underline-offset-4">{note.data.title}</a>
+          <p class="mt-1 text-muted">{note.data.description}</p>
+        </aside>
+      )}
+    </div>
+  </article>
+
+  <nav aria-label="Next project" class="wrap mt-24">
+    <a href={`/projects/${next.id}/`} class="group block rounded-3xl border-2 border-text bg-card p-8 no-underline shadow-[6px_6px_0_var(--margin)] transition-transform hover:-translate-y-1 sm:p-12">
+      <span class="hand text-2xl text-margin">Next project</span>
+      <span class="mt-1 block font-display text-[clamp(2rem,5vw,3.5rem)] font-bold group-hover:text-ink">{next.data.title}</span>
+    </a>
+  </nav>
+</BaseLayout>

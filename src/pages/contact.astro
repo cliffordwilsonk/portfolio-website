@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Doodle from '../components/Doodle.astro';
+import { site } from '../data/site';
+
+const channels = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, note: 'best for project details', icon: 'M3 6h18v12H3zM3 7l9 7 9-7' },
+  { label: 'WhatsApp', value: 'Chat with me', href: site.whatsapp, note: 'fastest reply', icon: 'M4 20l1.4-4.2A8 8 0 1 1 8.4 19zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z' },
+  { label: 'LinkedIn', value: '/in/cliffordwilsonk', href: site.socials.linkedin, note: 'for roles and internships', icon: 'M4 4h16v16H4zM8 10v6M8 7v.01M12 16v-3.5a2 2 0 0 1 4 0V16M12 10v6' },
+  { label: 'GitHub', value: '@cliffordwilsonk', href: site.socials.github, note: 'to see my code', icon: 'M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21' },
+];
+---
+
+<BaseLayout
+  title={`Contact | ${site.name}`}
+  description="Hire me or say hello. I'm open to freelance work, internships and collaborations, and I usually reply within a day."
+>
+  <section class="wrap relative pt-8">
+    <Doodle shape="bubble" size={110} rotate={8} class="absolute top-10 right-[8%]" drift={45} />
+    <Doodle shape="bolt" size={52} tone="margin" rotate={-10} class="absolute top-56 right-[26%]" drift={25} />
+    <p class="hand -rotate-2 text-3xl text-margin">Pass me a note</p>
+    <h1 data-reveal class="mt-2 max-w-4xl font-display text-[clamp(3rem,8vw,6rem)] font-bold">Let's build something</h1>
+    <p class="mt-5 max-w-2xl text-lg text-muted">
+      I'm open to freelance work, internships and collaborations. Tell me what you're building, who it's for and when
+      you need it, and I'll reply within a day.
+    </p>
+
+    <ul class="mt-12 grid max-w-5xl gap-6 sm:grid-cols-2">
+      {channels.map((c, i) => (
+        <li>
+          <a href={c.href} rel={c.href.startsWith('http') ? 'noopener me' : undefined}
+            class:list={['group flex h-full items-start gap-5 rounded-2xl border-2 border-text bg-card p-6 no-underline transition-transform hover:-translate-y-1', i % 2 ? 'shadow-[6px_6px_0_var(--margin)]' : 'shadow-[6px_6px_0_var(--ink)]']}>
+            <svg class="size-6 shrink-0 text-ink transition-transform group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.icon}></path></svg>
+            <span class="min-w-0">
+              <span class="block text-xl font-bold">{c.label}</span>
+              <span class="block break-words text-muted group-hover:text-ink">{c.value}</span>
+              <span class="hand mt-1 block text-xl text-margin">{c.note}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button type="button" data-copy={site.email} class="btn btn-ghost">Copy my email address</button>
+      <span data-copy-status class="hand text-2xl text-margin" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="wrap relative pt-24">
+    <Doodle shape="pencil" size={80} rotate={-16} class="absolute top-20 right-[14%]" />
+    <h2 data-reveal class="font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold">Good to know</h2>
+    <dl class="mt-10 grid max-w-4xl gap-8 sm:grid-cols-3">
+      <div>
+        <dt class="hand text-2xl text-margin">Where I am</dt>
+        <dd class="mt-1 font-bold">{site.location}, GMT (UTC+0)</dd>
+        <dd class="text-muted" data-local-time hidden></dd>
+      </div>
+      <div>
+        <dt class="hand text-2xl text-margin">Reply time</dt>
+        <dd class="mt-1 font-bold">Usually within a day</dd>
+      </div>
+      <div>
+        <dt class="hand text-2xl text-margin">Works with</dt>
+        <dd class="mt-1 font-bold">Clients anywhere, remotely</dd>
+      </div>
+    </dl>
+  </section>
+</BaseLayout>
+
+<script>
+  // Copy-email button, and the current time in Ghana. Re-bound on every page load (ClientRouter).
+  document.addEventListener('astro:page-load', () => {
+    const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+    const status = document.querySelector('[data-copy-status]');
+    if (btn && status && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy!);
+          status.textContent = 'Copied! ✓';
+        } catch {
+          status.textContent = btn.dataset.copy!;
+        }
+        setTimeout(() => (status.textContent = ''), 2500);
+      });
+    }
+
+    const time = document.querySelector<HTMLElement>('[data-local-time]');
+    if (time) {
+      const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Accra', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date());
+      time.textContent = `It's ${t} here right now.`;
+      time.hidden = false;
+    }
+  });
+</script>

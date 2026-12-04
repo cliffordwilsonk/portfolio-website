@@ -1,0 +1,81 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DoodleRail from '../../components/DoodleRail.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+const project = d.relatedProject ? await getEntry('projects', d.relatedProject) : undefined;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const words = (note.body ?? '').split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 220));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.pubDate.toISOString(),
+    dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    keywords: d.tags.join(', '),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Notes', item: new URL('/notes/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: d.title, item: new URL(Astro.url.pathname, Astro.site).href },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${d.title} | Notes by ${site.shortName} Wilson`} description={d.description} type="article" publishedTime={d.pubDate} modifiedTime={d.updatedDate} jsonLd={jsonLd}>
+  <!-- Reading progress, drawn like a pencil line across the top -->
+  <div data-progress class="fixed inset-x-0 top-0 z-40 h-1.5 bg-margin" aria-hidden="true"></div>
+
+  <article data-article class="wrap relative pt-8">
+    <DoodleRail shapes={['pencil', 'book', 'spiral', 'bolt', 'magnifier', 'bubble', 'burst']} />
+    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <a href="/" class="hover:underline">Home</a> / <a href="/notes/" class="hover:underline">Notes</a>
+    </nav>
+    <header class="mt-6 max-w-[68ch]">
+      <p class="hand text-2xl text-margin">
+        <time datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time>, {minutes} min read
+      </p>
+      <h1 data-reveal class="mt-2 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold">{d.title}</h1>
+      <p class="mt-4 text-lg text-muted">{d.description}</p>
+      {d.tags.length > 0 && (
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags">
+          {d.tags.map((t) => <li class="rounded-full border border-line bg-card px-3 py-1 text-sm">#{t}</li>)}
+        </ul>
+      )}
+    </header>
+
+    <div class="prose-book mt-12"><Content /></div>
+
+    {project && (
+      <aside class="mt-16 max-w-[68ch] rounded-2xl border-2 border-text bg-card p-6 shadow-[6px_6px_0_var(--ink)]">
+        <p class="hand text-2xl text-margin">See it in action</p>
+        <a href={`/projects/${project.id}/`} class="mt-1 block text-2xl font-bold text-ink underline underline-offset-4">{project.data.title}</a>
+        <p class="mt-1 text-muted">{project.data.summary}</p>
+      </aside>
+    )}
+
+    <p class="mt-12 max-w-[68ch] text-muted">
+      Written by <a class="font-semibold text-text underline underline-offset-4" href="/about/">{site.name}</a>.
+      {d.originalUrl && <> First published on my <a class="underline underline-offset-4" href={d.originalUrl}>old blog</a>.</>}
+    </p>
+  </article>
+</BaseLayout>

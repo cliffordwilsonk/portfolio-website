@@ -1,0 +1,50 @@
+---
+/**
+ * A single hand-drawn doodle that draws itself in as it scrolls into view (desktop only).
+ * Original artwork for this site. Position it with `class` (e.g. "absolute right-0 top-20").
+ */
+const shapes = {
+  beaker: ['M22 6h20', 'M26 6v18L10 54c-2 4 1 8 5 8h34c4 0 7-4 5-8L38 24V6', 'M16 44h32', 'M24 52a2 2 0 1 0 0.1 0M36 48a3 3 0 1 0 0.1 0'],
+  rocket: ['M32 4c10 8 14 22 10 38H22C18 26 22 12 32 4z', 'M32 22a5 5 0 1 0 0.1 0', 'M22 34l-10 12 12-2M42 34l10 12-12-2', 'M26 46c0 8 6 12 6 14 0-2 6-6 6-14'],
+  pencil: ['M10 54l6-16L46 8l10 10-30 30z', 'M16 38l10 10', 'M40 14l10 10', 'M10 54l8-2'],
+  dna: ['M18 4c0 14 28 18 28 28S18 46 18 60', 'M46 4c0 14-28 18-28 28s28 14 28 28', 'M22 12h20M24 24h16M24 40h16M22 52h20'],
+  book: ['M6 12c10-4 18-4 26 2v44c-8-6-16-6-26-2z', 'M58 12c-10-4-18-4-26 2v44c8-6 16-6 26-2z', 'M12 22c6-2 10-1 14 1M12 30c6-2 10-1 14 1M38 23c4-2 8-3 14-1'],
+  spiral: ['M32 32c0-3 4-3 4 0 0 6-8 6-8 0 0-9 12-9 12 0 0 12-16 12-16 0 0-15 20-15 20 0 0 18-24 18-24 0'],
+  ruler: ['M8 56L56 8v48z', 'M22 56v-6M30 56v-10M38 56v-6M46 56v-10', 'M44 44H32l12-12z'],
+  magnifier: ['M26 8a18 18 0 1 0 0.1 0', 'M39 39l17 17', 'M18 20c2-4 6-6 10-6'],
+  bubble: ['M8 14c0-4 3-6 6-6h36c3 0 6 2 6 6v24c0 4-3 6-6 6H26l-12 10v-10h0c-3 0-6-2-6-6z', 'M20 26h4M30 26h4M40 26h4'],
+  burst: ['M32 6v12M32 46v12M6 32h12M46 32h12M14 14l8 8M42 42l8 8M14 50l8-8M42 22l8-8'],
+  bolt: ['M36 4L14 36h16l-4 24 24-34H34z'],
+  sigma: ['M48 10H16l18 22-18 22h32'],
+} as const;
+
+interface Props {
+  shape: keyof typeof shapes;
+  class?: string;
+  size?: number;
+  rotate?: number;
+  tone?: 'ink' | 'margin';
+  drift?: number;
+}
+
+const { shape, class: cls = '', size = 72, rotate = 0, tone = 'ink', drift = 60 } = Astro.props;
+---
+
+<svg
+  data-scroll-doodle
+  data-drift={drift}
+  data-rotate={rotate}
+  class:list={['pointer-events-none hidden lg:block', tone === 'ink' ? 'text-ink' : 'text-margin', cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  style={`transform: rotate(${rotate}deg)`}
+  aria-hidden="true"
+>
+  {shapes[shape].map((d) => <path d={d} />)}
+</svg>

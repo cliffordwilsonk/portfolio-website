@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/dm-sans'; /* headings and name */
+@import '@fontsource/caveat/600.css';
+/* Body text: Comic Sans, with Comic Neue as the web fallback for phones/Linux */
+@import '@fontsource/comic-neue/400.css';
+@import '@fontsource/comic-neue/700.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Tokens: exercise book (light) / midnight ink (dark) ---------- */
+:root {
+  --paper: #f7f9fc;
+  --rule: #cfe0f5;
+  --margin: #e0464e;
+  --ink: #2340c8; /* ballpoint blue: doodles, links, accents */
+  --text: #1a1d26; /* graphite */
+  --muted: #4d5568;
+  --highlight: #ffe55c;
+  --card: #ffffff;
+  --line: #dde5f0;
+  --rule-gap: 24px; /* ruled-line spacing = line height of body text, so text sits on the lines */
+  /* One source for the margin line and page gutters, so text never touches the line */
+  --margin-x: clamp(1rem, 5vw, 5.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --paper: #0f1830; /* midnight ink: deep navy page */
+  --rule: #1c2945;
+  --margin: #ff7a7a; /* coral margin line */
+  --ink: #8fb4ff; /* light-blue ballpoint */
+  --text: #eaf0ff;
+  --muted: #b3bfdc;
+  --highlight: #ffe55c;
+  --card: #16213d;
+  --line: #2a3858;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-display: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+  --color-paper: var(--paper);
+  --color-rule: var(--rule);
+  --color-margin: var(--margin);
+  --color-ink: var(--ink);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-highlight: var(--highlight);
+  --color-card: var(--card);
+  --color-line: var(--line);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    /* Ruled exercise-book lines */
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule-gap) - 1px),
+      var(--rule) calc(var(--rule-gap) - 1px),
+      var(--rule) var(--rule-gap)
+    );
+    background-attachment: local;
+    transition: background-color 0.3s;
+  }
+  html { line-height: 1.5; }
+  h1, h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--highlight); color: #1a1d26; }
+}
+
+@layer components {
+  /* Red margin line down the left of the page (desktop only) */
+  .margin-line {
+    position: fixed;
+    inset-block: 0;
+    left: var(--margin-x);
+    width: 2px;
+    background: var(--margin);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap {
+    width: 100%;
+    max-width: calc(72rem + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-left: max(var(--gutter), calc(var(--margin-x) + clamp(1.25rem, 3vw, 2.5rem)));
+    padding-right: var(--gutter);
+  }
+  .hand { font-family: var(--font-hand); font-weight: 600; }
+
+  /* Highlighter stroke, as if drawn on with a marker */
+  .marker {
+    background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+    padding-inline: 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  [data-theme='dark'] .marker { color: #1a1d26; background: var(--highlight); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 600; padding: 0.75rem 1.25rem; border-radius: 999px;
+    border: 2px solid var(--text); text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn-primary { background: var(--text); color: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+  .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn-ghost { background: var(--paper); }
+  .btn-ghost:hover { background: var(--card); }
+
+  /* Running text sits on the ruled lines: one text line per rule (see scripts/rules.ts) */
+  /* !important: Tailwind's text-size utilities set their own line-height, which would pull text off the rules */
+  main p:not(.hand), main .prose-book li, main dd[data-on-lines] { line-height: var(--rule-gap) !important; }
+
+  /* Long-form text (notes and case studies) */
+  .prose-book { font-size: 1.0625rem; line-height: var(--rule-gap); max-width: 68ch; }
+  .prose-book li + li { margin-top: 0; }
+  .prose-book > * + * { margin-top: 0.75em; }
+  .prose-book h2 { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0; line-height: 1.2; }
+  .prose-book h2 { font-size: 1.75rem; margin-top: 1.8em; }
+  .prose-book h2 + * { margin-top: 0.6em; }
+  .prose-book h3 { font-size: 1.35rem; }
+  .prose-book a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .prose-book ul, .prose-book ol { padding-left: 1.4rem; }
+  .prose-book ul { list-style: disc; }
+  .prose-book ol { list-style: decimal; }
+  .prose-book li::marker { color: var(--margin); }
+  .prose-book blockquote {
+    border-left: 4px solid var(--highlight); padding: 0.25rem 0 0.25rem 1.25rem;
+    font-family: var(--font-hand); font-size: 1.6rem; line-height: 1.35;
+  }
+  .prose-book code { font-size: 0.9em; background: var(--card); border: 1px solid var(--line); padding: 0.1em 0.35em; border-radius: 4px; }
+  .prose-book pre { background: #1a1d26; color: #eef1ea; padding: 1rem 1.25rem; border-radius: 10px; overflow-x: auto; line-height: 1.6; }
+  .prose-book pre code { background: none; border: 0; padding: 0; }
+  .prose-book hr { border: 0; height: 0; margin-block: 1.5em; } /* spacing only, no visible line */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Theme toggle: let JS drive the circular reveal instead of the default cross-fade */
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
