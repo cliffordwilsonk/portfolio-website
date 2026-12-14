@@ -2,7 +2,8 @@
 export const site = {
   name: 'Clifford Kwame Wilson',
   shortName: 'Clifford',
-  initials: 'CW',
+  brand: 'techcosmocrat',
+  initials: 'TC',
   jobTitle: 'Web & Mobile Developer',
   location: 'Ghana',
   school: 'University of Mines and Technology (UMaT)',

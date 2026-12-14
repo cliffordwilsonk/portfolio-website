@@ -6,12 +6,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <header class="relative z-20">
   <div class="wrap flex items-center justify-between gap-4 py-5">
-    <a href="/" class="group flex items-center gap-2 no-underline" aria-label={`${site.name}, home`}>
+    <a href="/" class="group flex items-center gap-2 no-underline" aria-label={`${site.brand}, ${site.name}, home`}>
       <span
         class="grid size-11 place-items-center rounded-full border-2 border-frame font-display text-lg font-bold transition-transform group-hover:-rotate-12"
         >{site.initials}</span
       >
-      <span class="hand hidden text-2xl sm:inline">clifford.</span>
+      <span class="hand hidden text-2xl min-[360px]:inline">{site.brand}.</span>
     </a>
 
     <nav aria-label="Main">

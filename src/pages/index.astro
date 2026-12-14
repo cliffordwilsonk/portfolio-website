@@ -25,6 +25,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
+    alternateName: site.brand,
     jobTitle: site.jobTitle,
     url: Astro.site?.href,
     address: { '@type': 'PostalAddress', addressCountry: 'GH' },
