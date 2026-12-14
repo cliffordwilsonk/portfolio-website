@@ -25,7 +25,20 @@
       dispose();
     };
 
-    // Loaded here so the runtime only downloads on the page that uses it
+    // The runtime is large, so fetch it only once the pencil is about to be seen
+    await new Promise<void>((resolve) => {
+      const near = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          near.disconnect();
+          resolve();
+        },
+        { rootMargin: '150px' },
+      );
+      near.observe(button);
+      signal.addEventListener('abort', () => near.disconnect());
+    });
+
     const { Rive, RuntimeLoader } = await import('@rive-app/canvas-lite');
     if (signal.aborted) return;
     RuntimeLoader.setWasmUrl(wasmUrl);
