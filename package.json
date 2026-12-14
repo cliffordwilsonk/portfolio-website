@@ -15,6 +15,7 @@
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource/caveat": "^5.3.0",
     "@fontsource/comic-neue": "^5.3.0",
+    "@rive-app/canvas-lite": "^2.59.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "gsap": "^3.15.1",
