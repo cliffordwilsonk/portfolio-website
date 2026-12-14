@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // TODO: replace with the real domain once it's bought (used for canonical URLs, sitemap, OG tags).
-export const SITE_URL = 'https://cliffordwilson.dev';
+export const SITE_URL = 'https://techcosmocrat.vercel.app';
 
 export default defineConfig({
   site: SITE_URL,
