@@ -7,7 +7,7 @@ const { project: p, headingLevel: H = 'h3' } = Astro.props;
 ---
 
 <a href={`/projects/${p.id}/`} class="group block no-underline" data-tilt>
-  <div class="overflow-hidden rounded-2xl border-2 border-text bg-card shadow-[6px_6px_0_var(--ink)] transition-shadow group-hover:shadow-[10px_10px_0_var(--ink)]">
+  <div class="overflow-hidden rounded-2xl border-2 border-frame bg-card shadow-[6px_6px_0_var(--ink-shadow)] transition-shadow group-hover:shadow-[10px_10px_0_var(--ink-shadow)]">
     <Image src={p.data.cover} alt={p.data.coverAlt} widths={[480, 800, 1100]} sizes="(min-width: 768px) 34rem, 100vw" class="block aspect-[16/10] h-auto w-full object-cover object-top" />
   </div>
   <H class="mt-5 font-sans text-[1.75rem] font-bold tracking-normal group-hover:underline group-hover:decoration-margin group-hover:decoration-wavy group-hover:underline-offset-8">{p.data.title}</H>

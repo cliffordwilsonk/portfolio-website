@@ -75,7 +75,7 @@ const jsonLd = [
             <li class:list={[i % 2 === 1 && 'lg:translate-y-16']}>
               <figure data-parallax={i % 2 ? 36 : 14} class="mx-auto max-w-[16rem]">
                 <Image src={g.src} alt={g.alt} widths={[280, 560]} sizes="(min-width: 1024px) 16rem, 45vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'}
-                  class="block h-auto w-full rounded-[1.4rem] border-4 border-text shadow-[6px_6px_0_var(--ink)]" />
+                  class="block h-auto w-full rounded-[1.4rem] border-4 border-frame shadow-[6px_6px_0_var(--ink-shadow)]" />
                 {g.caption && <figcaption class="hand mt-4 text-center text-2xl leading-snug text-muted">{g.caption}</figcaption>}
               </figure>
             </li>
@@ -85,7 +85,7 @@ const jsonLd = [
     ) : (
       <div class="wrap pb-8">
         <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="(min-width: 1200px) 72rem, 100vw" loading="eager" fetchpriority="high"
-          class="block h-auto w-full rounded-2xl border-2 border-text shadow-[8px_8px_0_var(--ink)]" />
+          class="block h-auto w-full rounded-2xl border-2 border-frame shadow-[8px_8px_0_var(--ink-shadow)]" />
       </div>
     )}
 
@@ -94,7 +94,7 @@ const jsonLd = [
       <div class="prose-book"><Content /></div>
 
       {note && (
-        <aside class="mt-16 max-w-[68ch] rounded-2xl border-2 border-text bg-card p-6">
+        <aside class="mt-16 max-w-[68ch] rounded-2xl border-2 border-frame bg-card p-6">
           <p class="hand text-2xl text-margin">Read the story behind it</p>
           <a href={`/notes/${note.id}/`} class="mt-1 block text-2xl font-bold text-ink underline underline-offset-4">{note.data.title}</a>
           <p class="mt-1 text-muted">{note.data.description}</p>
@@ -104,7 +104,7 @@ const jsonLd = [
   </article>
 
   <nav aria-label="Next project" class="wrap mt-24">
-    <a href={`/projects/${next.id}/`} class="group block rounded-3xl border-2 border-text bg-card p-8 no-underline shadow-[6px_6px_0_var(--margin)] transition-transform hover:-translate-y-1 sm:p-12">
+    <a href={`/projects/${next.id}/`} class="group block rounded-3xl border-2 border-frame bg-card p-8 no-underline shadow-[6px_6px_0_var(--margin-shadow)] transition-transform hover:-translate-y-1 sm:p-12">
       <span class="hand text-2xl text-margin">Next project</span>
       <span class="mt-1 block font-display text-[clamp(2rem,5vw,3.5rem)] font-bold group-hover:text-ink">{next.data.title}</span>
     </a>

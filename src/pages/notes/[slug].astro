@@ -66,7 +66,7 @@ const jsonLd = [
     <div class="prose-book mt-12"><Content /></div>
 
     {project && (
-      <aside class="mt-16 max-w-[68ch] rounded-2xl border-2 border-text bg-card p-6 shadow-[6px_6px_0_var(--ink)]">
+      <aside class="mt-16 max-w-[68ch] rounded-2xl border-2 border-frame bg-card p-6 shadow-[6px_6px_0_var(--ink-shadow)]">
         <p class="hand text-2xl text-margin">See it in action</p>
         <a href={`/projects/${project.id}/`} class="mt-1 block text-2xl font-bold text-ink underline underline-offset-4">{project.data.title}</a>
         <p class="mt-1 text-muted">{project.data.summary}</p>

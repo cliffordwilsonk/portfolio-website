@@ -29,7 +29,7 @@ const channels = [
       {channels.map((c, i) => (
         <li>
           <a href={c.href} rel={c.href.startsWith('http') ? 'noopener me' : undefined}
-            class:list={['group flex h-full items-start gap-5 rounded-2xl border-2 border-text bg-card p-6 no-underline transition-transform hover:-translate-y-1', i % 2 ? 'shadow-[6px_6px_0_var(--margin)]' : 'shadow-[6px_6px_0_var(--ink)]']}>
+            class:list={['group flex h-full items-start gap-5 rounded-2xl border-2 border-frame bg-card p-6 no-underline transition-transform hover:-translate-y-1', i % 2 ? 'shadow-[6px_6px_0_var(--margin-shadow)]' : 'shadow-[6px_6px_0_var(--ink-shadow)]']}>
             <svg class="size-6 shrink-0 text-ink transition-transform group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.icon}></path></svg>
             <span class="min-w-0">
               <span class="block text-xl font-bold">{c.label}</span>

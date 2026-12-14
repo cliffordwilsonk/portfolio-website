@@ -83,7 +83,7 @@ const services = [
   </section>
 
   <!-- ================= Fomla (flagship) ================= -->
-  <section id="fomla" data-fomla class="relative overflow-hidden bg-[#3b14b8] py-20 text-white">
+  <section id="fomla" data-fomla class="relative overflow-hidden bg-feature py-20 text-white">
     <div class="wrap grid items-center gap-14 lg:grid-cols-2">
       <div class="relative z-10">
         <p class="hand text-3xl text-[#ffe55c]">The one I'm proudest of</p>
@@ -155,7 +155,7 @@ const services = [
     </div>
 
     {funProjects.length > 0 && (
-      <div class="relative z-10 mt-24 grid items-center gap-8 rounded-3xl border-2 border-text bg-card p-6 sm:p-10 md:grid-cols-[1fr_1.2fr]">
+      <div class="relative z-10 mt-24 grid items-center gap-8 rounded-3xl border-2 border-frame bg-card p-6 sm:p-10 md:grid-cols-[1fr_1.2fr]">
         <div>
           <p class="hand -rotate-2 text-3xl text-margin">Just for fun</p>
           <h3 class="mt-1 text-[1.75rem] font-bold">{funProjects[0]!.data.title}</h3>
@@ -165,7 +165,7 @@ const services = [
             {funProjects[0]!.data.repo && <a class="btn btn-ghost" href={funProjects[0]!.data.repo} rel="noopener">View code</a>}
           </div>
         </div>
-        <Image src={funProjects[0]!.data.cover} alt={funProjects[0]!.data.coverAlt} widths={[480, 900]} sizes="(min-width: 768px) 36rem, 100vw" class="rotate-1 rounded-xl border-2 border-text" />
+        <Image src={funProjects[0]!.data.cover} alt={funProjects[0]!.data.coverAlt} widths={[480, 900]} sizes="(min-width: 768px) 36rem, 100vw" class="rotate-1 rounded-xl border-2 border-frame" />
       </div>
     )}
   </section>
@@ -201,7 +201,7 @@ const services = [
   <!-- ================= Contact CTA ================= -->
   <section class="wrap relative pt-28">
     <Doodle shape="bubble" size={84} rotate={8} class="absolute top-36 right-[10%] z-10" drift={40} />
-    <div class="relative rounded-3xl border-2 border-text bg-card p-8 shadow-[8px_8px_0_var(--margin)] sm:p-14">
+    <div class="relative rounded-3xl border-2 border-frame bg-card p-8 shadow-[8px_8px_0_var(--margin-shadow)] sm:p-14">
       <h2 data-reveal class="max-w-3xl font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold">Have a project in mind? Let's build it.</h2>
       <p class="mt-4 max-w-xl text-lg text-muted">I'm open to freelance work, internships and collaborations. I usually reply within a day.</p>
       <div class="mt-8 flex flex-wrap gap-3">

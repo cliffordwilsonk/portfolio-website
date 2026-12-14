@@ -77,7 +77,7 @@ const jsonLd = {
     </div>
 
     <figure data-photo class="relative mx-auto w-full max-w-[20rem] lg:mt-10">
-      <div class="rotate-3 rounded-sm border-2 border-text bg-card p-3 pb-14 shadow-[8px_8px_0_var(--ink)]">
+      <div class="rotate-3 rounded-sm border-2 border-frame bg-card p-3 pb-14 shadow-[8px_8px_0_var(--ink-shadow)]">
         <Image src={avatar} alt="Illustrated portrait of Clifford in a yellow T-shirt" widths={[320, 640]} sizes="20rem" loading="eager" class="block aspect-square h-auto w-full rounded-sm object-cover" />
       </div>
       <span class="absolute -top-3 left-1/2 h-8 w-28 -translate-x-1/2 -rotate-6 bg-highlight/70 shadow-sm" aria-hidden="true"></span>
@@ -98,7 +98,7 @@ const jsonLd = {
       <ol class="space-y-12">
         {timeline.map((t) => (
           <li data-timeline-item class="relative">
-            <span class="absolute top-1.5 -left-10 grid size-[26px] place-items-center rounded-full border-[3px] border-text bg-paper sm:-left-14 sm:size-[42px]" aria-hidden="true">
+            <span class="absolute top-1.5 -left-10 grid size-[26px] place-items-center rounded-full border-[3px] border-frame bg-paper sm:-left-14 sm:size-[42px]" aria-hidden="true">
               <span class="size-2 rounded-full bg-margin sm:size-3"></span>
             </span>
             <p class="hand text-2xl text-margin">{t.when}</p>
@@ -121,7 +121,7 @@ const jsonLd = {
         <div>
           <h3 class="text-xl font-bold">{g.group}</h3>
           <ul data-chips class="mt-3 flex flex-wrap gap-2">
-            {g.tools.map((t) => <li class="rounded-full border-2 border-text bg-card px-3 py-1 text-sm font-bold">{t}</li>)}
+            {g.tools.map((t) => <li class="rounded-full border-2 border-frame bg-card px-3 py-1 text-sm font-bold">{t}</li>)}
           </ul>
         </div>
       ))}
@@ -129,7 +129,7 @@ const jsonLd = {
   </section>
 
   <section class="wrap pt-28">
-    <div class="rounded-3xl border-2 border-text bg-card p-8 shadow-[8px_8px_0_var(--margin)] sm:p-14">
+    <div class="rounded-3xl border-2 border-frame bg-card p-8 shadow-[8px_8px_0_var(--margin-shadow)] sm:p-14">
       <h2 data-reveal class="max-w-3xl font-display text-[clamp(2.2rem,5vw,3.5rem)] font-bold">Want to see what I've built?</h2>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn-primary" href="/projects/">See my projects</a>
